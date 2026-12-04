@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cartel LED Teletrabajo · Rodrigo Granizo Cieza</title>
+  <meta name="description" content="Cartel LED con ESP32 y 256 LEDs que avisa en la puerta cuando alguien está en una llamada. Proyecto de Rodrigo Granizo Cieza.">
+  <meta name="theme-color" content="#17120D">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@75..100,400..700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lenis@1.3.4/dist/lenis.css">
+  <link rel="stylesheet" href="styles.css?v=27">
+</head>
+<body class="pagina-proyecto">
+  <a class="saltar" href="#cartel">Saltar al contenido</a>
+
+  <header class="cabecera">
+    <nav class="pildoras" aria-label="Principal">
+      <a class="pildora pildora--volver" href="index.html#proyectos">
+        <span class="flecha flecha--atras" aria-hidden="true">
+          <svg viewBox="0 0 16 16" width="12" height="12"><path d="M13 8H4M7.5 4.5 4 8l3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </span>
+        Portfolio
+      </a>
+      <a class="pildora pildora--contacto" href="index.html#contacto">
+        Contacto
+        <span class="flecha" aria-hidden="true">
+          <svg viewBox="0 0 16 16" width="12" height="12"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </span>
+      </a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ============ Cartel LED ============ -->
+    <section class="cartel" id="cartel" aria-labelledby="t-cartel">
+      <div class="cartel__cab">
+        <p class="etq">Proyecto propio · ESP32 + WS2812B 8×32</p>
+        <h1 class="cartel__titulo" id="t-cartel">
+          <span class="linea"><span>Cartel LED</span></span>
+          <span class="linea"><span class="ambar-t">Teletrabajo</span></span>
+        </h1>
+      </div>
+
+      <figure class="matriz">
+        <div class="matriz__marco">
+          <video class="matriz__video" src="img/cartel.mp4" poster="img/cartel-poster.webp" muted loop playsinline preload="metadata" aria-label="Simulación del cartel: pasa de PASAR en verde a NO PASAR en rojo cuando entra una llamada, y vuelve a PASAR al colgar"></video>
+        </div>
+        <figcaption>Simulación del cartel · arranque, pasar, no pasar, pasar</figcaption>
+      </figure>
+
+      <div class="cartel__texto">
+        <p class="entrada">Un cartel junto a la puerta que se pone en rojo cuando alguien está en una llamada y en verde cuando cuelga.</p>
+        <p>Funciona con cualquier aplicación (Teams, Meet, Zoom o una llamada normal), porque solo mira si el micrófono está en uso. No graba ni escucha nada.</p>
+        <p class="estado"><span class="led" aria-hidden="true"></span>Simulado y probado en software. Montaje físico pendiente.</p>
+      </div>
+    </section>
+
+    <!-- ============ Cómo funciona ============ -->
+    <section class="como" aria-labelledby="t-como">
+      <h2 class="como__titulo" id="t-como">Cómo funciona</h2>
+      <div class="como__linea" aria-hidden="true"><span class="como__avance"></span></div>
+      <ol class="como__pasos">
+        <li>
+          <figure><img src="img/paso-micro.webp" width="800" height="600" alt="Persona en una llamada con el aviso de micrófono activo" loading="lazy"><figcaption>Micrófono</figcaption></figure>
+          <span class="num">01</span>
+          <p>Un programa en C++ pregunta a Windows cada segundo si algún micrófono está en uso.</p>
+        </li>
+        <li>
+          <figure><img src="img/paso-estado.webp" width="800" height="591" alt="Máquina de estados: libre, en llamada y antirrebote" loading="lazy"><figcaption>Antirrebote</figcaption></figure>
+          <span class="num">02</span>
+          <p>Pasar a ocupado es inmediato. Volver a libre espera 5 s para no parpadear.</p>
+        </li>
+        <li>
+          <figure><img src="img/paso-wifi.webp" width="800" height="378" alt="Registro de peticiones HTTP del PC al ESP32" loading="lazy"><figcaption>WiFi</figcaption></figure>
+          <span class="num">03</span>
+          <p>Avisa al ESP32 por la red local con <code>GET /ocupado</code> o <code>/libre</code>.</p>
+        </li>
+        <li>
+          <figure class="contener"><img src="img/paso-matriz.webp" width="800" height="185" alt="La matriz de LEDs mostrando NO PASAR en rojo" loading="lazy"><figcaption>Matriz</figcaption></figure>
+          <span class="num">04</span>
+          <p>El ESP32 dibuja el mensaje con un barrido. Sin noticias en 45 s, muestra un <span class="ambar">?</span>.</p>
+        </li>
+      </ol>
+    </section>
+
+    <!-- Cifras reales del proyecto, código y maqueta -->
+    <section class="detalle" aria-label="Detalles técnicos del cartel">
+      <ul class="cifras">
+        <li><span class="cifra" data-cuenta="256">256</span><span class="cifra__txt">LEDs WS2812B en una matriz de 8×32</span></li>
+        <li><span class="cifra" data-cuenta="45" data-sufijo=" s">45 s</span><span class="cifra__txt">sin latido y el cartel pasa a <span class="ambar">?</span></span></li>
+        <li><span class="cifra" data-cuenta="5" data-sufijo=" s">5 s</span><span class="cifra__txt">de antirrebote antes de volver a PASAR</span></li>
+        <li><span class="cifra" data-cuenta="1.8" data-decimales="1" data-sufijo=" A">1,8 A</span><span class="cifra__txt">límite de consumo que vigila el firmware</span></li>
+      </ul>
+
+      <div class="detalle__fila">
+        <figure class="maqueta">
+          <a href="https://granizocieza-cmyk.github.io/cartel-led-no-pasar-teletrabajo/" target="_blank" rel="noopener">
+            <img src="img/cartel-maqueta.webp" width="1600" height="1000" loading="lazy" alt="Maqueta 3D interactiva: una persona en llamada y el cartel de la puerta en rojo con NO PASAR, junto al panel de telemetría">
+          </a>
+          <figcaption>Maqueta 3D interactiva hecha con three.js</figcaption>
+        </figure>
+
+        <figure class="codigo">
+          <figcaption><span>windows-service/src/estado.cpp</span></figcaption>
+<pre><code><span class="c">// NO PASAR es inmediato;</span>
+<span class="c">// PASAR espera 5 s sin micro.</span>
+<span class="k">if</span> (micActivo) {
+  ultimaActividad_ = ahora;
+  confirmado_ = Estado::Ocupado;
+} <span class="k">else if</span> (confirmado_ == Estado::Desconocido) {
+  confirmado_ = Estado::Libre;
+} <span class="k">else if</span> (confirmado_ == Estado::Ocupado &amp;&amp;
+           ahora - ultimaActividad_ &gt;= t_.retardo_libre_ms) {
+  confirmado_ = Estado::Libre;
+}</code></pre>
+        </figure>
+      </div>
+
+      <div class="enlaces">
+        <a class="boton boton--claro" href="https://granizocieza-cmyk.github.io/cartel-led-no-pasar-teletrabajo/" target="_blank" rel="noopener">Ver la maqueta 3D <span aria-hidden="true">↗</span></a>
+        <a class="boton" href="https://github.com/granizocieza-cmyk/cartel-led-no-pasar-teletrabajo" target="_blank" rel="noopener">Código en GitHub <span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pie pie--proyecto">
+    <div class="pie__fila">
+      <ul class="pastillas pastillas--oscuras">
+        <li><a href="index.html#proyectos">← Volver al portfolio</a></li>
+        <li><a href="https://wa.me/34608706199" target="_blank" rel="noopener">WhatsApp</a></li>
+        <li><a href="https://github.com/granizocieza-cmyk" target="_blank" rel="noopener">GitHub</a></li>
+      </ul>
+    </div>
+    <div class="pie__legal">
+      <span>© 2026 Rodrigo Granizo Cieza · Ingeniería Robótica Software</span>
+      <a href="#cartel">Volver arriba ↑</a>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.4/dist/lenis.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js"></script>
+  <script src="proyecto.js?v=27"></script>
+</body>
+</html>

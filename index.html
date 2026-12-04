@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rodrigo Granizo Cieza · Portfolio</title>
+  <meta name="description" content="Portfolio de Rodrigo Granizo Cieza: webs, automatización con IA y robótica.">
+  <meta name="theme-color" content="#17120D">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@75..100,400..700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lenis@1.3.4/dist/lenis.css">
+  <link rel="stylesheet" href="styles.css?v=27">
+</head>
+<body>
+  <a class="saltar" href="#sobre-mi">Saltar al contenido</a>
+
+  <header class="cabecera">
+    <nav class="pildoras" aria-label="Principal">
+      <div class="menu-wrap">
+        <button class="pildora" id="btn-menu" aria-expanded="false" aria-controls="menu">
+          Menú <span class="punto" aria-hidden="true"></span>
+        </button>
+        <div class="menu" id="menu" data-abierto="false">
+          <a href="#sobre-mi">Sobre mí</a>
+          <a href="#webs">Webs</a>
+          <a href="#proceso">Proceso</a>
+          <a href="#proyectos">Proyectos</a>
+          <a href="#tarifas">Tarifas</a>
+          <a href="#contacto">Contacto</a>
+        </div>
+      </div>
+      <a class="pildora pildora--contacto" href="#contacto">
+        Contacto
+        <span class="flecha" aria-hidden="true">
+          <svg viewBox="0 0 16 16" width="12" height="12"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </span>
+      </a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ============ Hero: la luz sube, el manifiesto se enciende, la foto crece y se abre ============ -->
+    <section class="hero" id="inicio" aria-label="Presentación">
+      <div class="escenario">
+        <div class="capa-nombre">
+          <h1 class="nombre">
+            <span class="linea"><span>Rodrigo</span></span>
+            <span class="linea"><span>Granizo Cieza</span></span>
+          </h1>
+          <p class="rol">Webs, automatización con IA<br>y robótica</p>
+          <ul class="redes">
+            <li><a href="https://www.instagram.com/rodri_fnl/" target="_blank" rel="noopener">Instagram <span aria-hidden="true">↗</span></a></li>
+            <li><a href="https://github.com/granizocieza-cmyk" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a></li>
+            <li><a href="https://www.linkedin.com/in/rodrigo-granizo-cieza-69457a424/" target="_blank" rel="noopener">LinkedIn <span aria-hidden="true">↗</span></a></li>
+          </ul>
+        </div>
+
+        <p class="meta">Portfolio<br>2026</p>
+
+        <canvas class="panel" aria-hidden="true"></canvas>
+        <div class="grano" aria-hidden="true"></div>
+
+        <div class="manifiesto">
+          <p>
+            <span class="m-linea"><span class="m-foto" aria-hidden="true"></span>Estudio Ingeniería Robótica Software.</span>
+            <span class="m-linea">Mientras aprendo, diseño webs, automatizo con IA</span>
+            <span class="m-linea">y construyo mis propios proyectos de robótica.</span>
+          </p>
+        </div>
+
+        <!-- Sobre mí: empieza como miniatura en el manifiesto, crece y se abre en dos puertas -->
+        <div class="sobre" id="sobre-mi" aria-labelledby="t-sobre">
+          <div class="hoja hoja--izq">
+            <div class="hoja__lienzo">
+              <img class="hoja__foto" src="img/sobre-mi.webp?v=bn" width="1500" height="2000" alt="Rodrigo, de espaldas y con capucha, programando en su portátil en el escritorio">
+              <div class="hoja__velo" aria-hidden="true"></div>
+              <div class="hoja__texto">
+                <h2 class="titulo" id="t-sobre">Sobre mí</h2>
+                <p>Soy Rodrigo, estudiante de Ingeniería Robótica Software en la URJC.</p>
+                <p>Diseño webs para negocios, creo automatizaciones, emprendo y desarrollo mis propios proyectos de robótica.</p>
+                <p>Trabajo de cerca con cada cliente, desde la primera demo hasta que sabe gestionar su web por su cuenta.</p>
+                <ul class="pastillas">
+                  <li><a href="https://github.com/granizocieza-cmyk" target="_blank" rel="noopener">GitHub ↗</a></li>
+                  <li><a href="https://www.linkedin.com/in/rodrigo-granizo-cieza-69457a424/" target="_blank" rel="noopener">LinkedIn ↗</a></li>
+                  <li><a href="https://www.fiverr.com/s/61XwWmP" target="_blank" rel="noopener">Fiverr ↗</a></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+          <!-- Copia visual para la puerta derecha (la rellena main.js) -->
+          <div class="hoja hoja--der" aria-hidden="true"></div>
+          <span class="costura" aria-hidden="true"></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ Mejores webs: pila de tarjetas que se abre en un visor ============ -->
+    <section class="mejores" id="webs" aria-labelledby="t-webs">
+      <div class="mejores__escena">
+        <h2 class="mejores__titulo" id="t-webs"><span>Mejores</span> <span class="suave">webs</span></h2>
+
+        <button class="pila" type="button" aria-haspopup="dialog" aria-controls="visor" hidden>
+          <span class="pila__carta"><img src="img/boina-y-copa-movil.webp" width="585" height="1266" alt=""></span>
+          <span class="pila__carta"><img src="img/web-arvelo-poster.webp" width="1280" height="800" alt=""></span>
+          <span class="pila__carta pila__carta--frente"><img src="img/web-boina-y-copa-poster.webp" width="1280" height="800" alt=""></span>
+          <span class="pila__pista">Pulsa para verlas</span>
+          <span class="sr">Abrir el visor de webs</span>
+        </button>
+
+        <div class="webs-lista">
+          <article class="web" aria-labelledby="w-boina">
+            <div class="web__media" data-poster="img/web-boina-y-copa-poster.webp">
+              <div class="web__recorrido" tabindex="0" data-lenis-prevent><img src="img/web-boina-y-copa-larga.webp" width="1280" height="4539" alt="La web de Boina y Copa completa, de arriba abajo" loading="lazy" decoding="async"></div><span class="web__pista" aria-hidden="true">Desliza para recorrerla</span>
+            </div>
+            <div class="web__info">
+              <ul class="web__tags"><li>Demo</li><li>Bar restaurante</li></ul>
+              <h3 id="w-boina">Boina y Copa</h3>
+              <p>Bar restaurante · carta digital con QR y reservas por WhatsApp.</p>
+              <a class="enlace-flecha" href="https://granizocieza-cmyk.github.io/Portfolio-webs/boina-y-copa/" target="_blank" rel="noopener">Ver la web <span aria-hidden="true">↗</span></a>
+            </div>
+          </article>
+          <article class="web" aria-labelledby="w-arvelo">
+            <div class="web__media" data-poster="img/web-arvelo-poster.webp">
+              <div class="web__recorrido" tabindex="0" data-lenis-prevent><img src="img/web-arvelo-larga.webp" width="1280" height="4051" alt="La web de Electricidad Arvelo completa, de arriba abajo" loading="lazy" decoding="async"></div><span class="web__pista" aria-hidden="true">Desliza para recorrerla</span>
+            </div>
+            <div class="web__info">
+              <ul class="web__tags"><li>Demo</li><li>Tienda</li></ul>
+              <h3 id="w-arvelo">Electricidad Arvelo</h3>
+              <p>Tienda de material eléctrico · productos, servicios, horario y mapa.</p>
+              <a class="enlace-flecha" href="https://granizocieza-cmyk.github.io/Portfolio-webs/arvelo/" target="_blank" rel="noopener">Ver la web <span aria-hidden="true">↗</span></a>
+            </div>
+          </article>
+        </div>
+
+        <a class="aviso" href="https://granizocieza-cmyk.github.io/Portfolio-webs/" target="_blank" rel="noopener">
+          ¿Necesitas una web para tu negocio?
+          <span class="aviso__ir">Ver portfolio de webs <span class="flecha" aria-hidden="true"><svg viewBox="0 0 16 16" width="12" height="12"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
+        </a>
+      </div>
+    </section>
+
+    <!-- ============ Proceso: la línea avanza y los pasos aparecen ============ -->
+    <section class="proceso" id="proceso" aria-labelledby="t-proceso">
+      <div class="proceso__escena">
+        <h2 class="proceso__titulo" id="t-proceso">Proceso</h2>
+        <div class="proceso__linea" aria-hidden="true"><span class="proceso__avance"></span><span class="proceso__punto"></span></div>
+        <div class="pasos__ventana">
+          <ol class="pasos">
+            <li class="paso">
+              <div class="paso__tile"><img src="img/paso-analisis.webp" width="900" height="675" alt="Rodrigo en su escritorio, trabajando en el portátil" loading="lazy"><span class="paso__etq">Análisis</span></div>
+              <span class="num">01</span><p>Investigo y analizo tu negocio.</p>
+            </li>
+            <li class="paso">
+              <div class="paso__tile"><img src="img/web-boina-y-copa-poster.webp" width="1280" height="800" alt="Portada de la demo de Boina y Copa" loading="lazy"><span class="paso__etq">Demo</span></div>
+              <span class="num">02</span><p>Creo una demo gratuita.</p>
+            </li>
+            <li class="paso">
+              <div class="paso__tile"><img src="img/paso-creacion.webp" width="900" height="675" alt="Manos tecleando en el portátil" loading="lazy"><span class="paso__etq">Creación</span></div>
+              <span class="num">03</span><p>Hago la web al detalle y al gusto del cliente.</p>
+            </li>
+            <li class="paso">
+              <div class="paso__tile paso__tile--movil"><span class="paso__movil"><img src="img/paso-arvelo-movil.webp" width="585" height="1266" alt="La web de Electricidad Arvelo en un móvil" loading="lazy"></span><span class="paso__etq">Presentación y ajustes</span></div>
+              <span class="num">04</span><p>Presento la web y corregimos juntos.</p>
+            </li>
+            <li class="paso">
+              <div class="paso__tile"><img src="img/web-arvelo-poster.webp" width="1280" height="800" alt="Portada de la web de Electricidad Arvelo" loading="lazy"><span class="paso__etq">Entrega</span></div>
+              <span class="num">05</span><p>Finalizo la web y te la entrego terminada.</p>
+            </li>
+            <li class="paso">
+              <div class="paso__tile paso__tile--dominio">
+                <span class="dominio" aria-hidden="true">
+                  <svg viewBox="0 0 16 16" width="13" height="13"><rect x="3.5" y="7" width="9" height="6.5" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M5.5 7V5.2a2.5 2.5 0 0 1 5 0V7" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>
+                  <span>tunegocio<b>.es</b></span>
+                </span>
+                <span class="paso__etq">Servidor y dominio</span>
+              </div>
+              <span class="num">06</span><p>Te enseño a gestionar el servidor y el dominio, de forma personalizada.</p>
+            </li>
+            <li class="paso">
+              <div class="paso__tile paso__tile--extra paso__tile--qr">
+                <a class="tent" href="https://granizocieza-cmyk.github.io/Portfolio-webs/boina-y-copa/#carta" target="_blank" rel="noopener" aria-label="Abrir la carta de ejemplo de Boina y Copa">
+                  <span class="tent__nombre">BOINA Y COPA</span>
+                  <span class="tent__sub">BAR RESTAURANT</span>
+                  <span class="tent__regla"></span>
+                  <span class="tent__cta">Escanea y descubre nuestra carta</span>
+                  <span class="tent__caja"><svg class="tent__qr" viewBox="0 0 33 33" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" shape-rendering="crispEdges"><path d="M0 0h1v1h-1zM1 0h1v1h-1zM2 0h1v1h-1zM3 0h1v1h-1zM4 0h1v1h-1zM5 0h1v1h-1zM6 0h1v1h-1zM12 0h1v1h-1zM16 0h1v1h-1zM18 0h1v1h-1zM19 0h1v1h-1zM20 0h1v1h-1zM21 0h1v1h-1zM22 0h1v1h-1zM23 0h1v1h-1zM26 0h1v1h-1zM27 0h1v1h-1zM28 0h1v1h-1zM29 0h1v1h-1zM30 0h1v1h-1zM31 0h1v1h-1zM32 0h1v1h-1zM0 1h1v1h-1zM6 1h1v1h-1zM9 1h1v1h-1zM11 1h1v1h-1zM12 1h1v1h-1zM15 1h1v1h-1zM17 1h1v1h-1zM18 1h1v1h-1zM20 1h1v1h-1zM26 1h1v1h-1zM32 1h1v1h-1zM0 2h1v1h-1zM2 2h1v1h-1zM3 2h1v1h-1zM4 2h1v1h-1zM6 2h1v1h-1zM8 2h1v1h-1zM9 2h1v1h-1zM12 2h1v1h-1zM14 2h1v1h-1zM15 2h1v1h-1zM16 2h1v1h-1zM18 2h1v1h-1zM20 2h1v1h-1zM21 2h1v1h-1zM22 2h1v1h-1zM24 2h1v1h-1zM26 2h1v1h-1zM28 2h1v1h-1zM29 2h1v1h-1zM30 2h1v1h-1zM32 2h1v1h-1zM0 3h1v1h-1zM2 3h1v1h-1zM3 3h1v1h-1zM4 3h1v1h-1zM6 3h1v1h-1zM8 3h1v1h-1zM9 3h1v1h-1zM10 3h1v1h-1zM11 3h1v1h-1zM12 3h1v1h-1zM15 3h1v1h-1zM17 3h1v1h-1zM19 3h1v1h-1zM20 3h1v1h-1zM22 3h1v1h-1zM23 3h1v1h-1zM24 3h1v1h-1zM26 3h1v1h-1zM28 3h1v1h-1zM29 3h1v1h-1zM30 3h1v1h-1zM32 3h1v1h-1zM0 4h1v1h-1zM2 4h1v1h-1zM3 4h1v1h-1zM4 4h1v1h-1zM6 4h1v1h-1zM8 4h1v1h-1zM9 4h1v1h-1zM11 4h1v1h-1zM13 4h1v1h-1zM14 4h1v1h-1zM15 4h1v1h-1zM16 4h1v1h-1zM19 4h1v1h-1zM20 4h1v1h-1zM23 4h1v1h-1zM26 4h1v1h-1zM28 4h1v1h-1zM29 4h1v1h-1zM30 4h1v1h-1zM32 4h1v1h-1zM0 5h1v1h-1zM6 5h1v1h-1zM8 5h1v1h-1zM11 5h1v1h-1zM17 5h1v1h-1zM18 5h1v1h-1zM20 5h1v1h-1zM26 5h1v1h-1zM32 5h1v1h-1zM0 6h1v1h-1zM1 6h1v1h-1zM2 6h1v1h-1zM3 6h1v1h-1zM4 6h1v1h-1zM5 6h1v1h-1zM6 6h1v1h-1zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM16 6h1v1h-1zM18 6h1v1h-1zM20 6h1v1h-1zM22 6h1v1h-1zM24 6h1v1h-1zM26 6h1v1h-1zM27 6h1v1h-1zM28 6h1v1h-1zM29 6h1v1h-1zM30 6h1v1h-1zM31 6h1v1h-1zM32 6h1v1h-1zM8 7h1v1h-1zM9 7h1v1h-1zM10 7h1v1h-1zM12 7h1v1h-1zM16 7h1v1h-1zM21 7h1v1h-1zM0 8h1v1h-1zM2 8h1v1h-1zM3 8h1v1h-1zM4 8h1v1h-1zM5 8h1v1h-1zM6 8h1v1h-1zM9 8h1v1h-1zM10 8h1v1h-1zM13 8h1v1h-1zM14 8h1v1h-1zM16 8h1v1h-1zM17 8h1v1h-1zM22 8h1v1h-1zM23 8h1v1h-1zM24 8h1v1h-1zM26 8h1v1h-1zM27 8h1v1h-1zM28 8h1v1h-1zM29 8h1v1h-1zM30 8h1v1h-1zM2 9h1v1h-1zM3 9h1v1h-1zM4 9h1v1h-1zM5 9h1v1h-1zM9 9h1v1h-1zM11 9h1v1h-1zM12 9h1v1h-1zM13 9h1v1h-1zM14 9h1v1h-1zM16 9h1v1h-1zM18 9h1v1h-1zM19 9h1v1h-1zM23 9h1v1h-1zM26 9h1v1h-1zM27 9h1v1h-1zM29 9h1v1h-1zM30 9h1v1h-1zM32 9h1v1h-1zM0 10h1v1h-1zM3 10h1v1h-1zM5 10h1v1h-1zM6 10h1v1h-1zM9 10h1v1h-1zM11 10h1v1h-1zM13 10h1v1h-1zM14 10h1v1h-1zM15 10h1v1h-1zM16 10h1v1h-1zM20 10h1v1h-1zM22 10h1v1h-1zM24 10h1v1h-1zM26 10h1v1h-1zM28 10h1v1h-1zM30 10h1v1h-1zM31 10h1v1h-1zM2 11h1v1h-1zM3 11h1v1h-1zM7 11h1v1h-1zM8 11h1v1h-1zM11 11h1v1h-1zM12 11h1v1h-1zM13 11h1v1h-1zM15 11h1v1h-1zM18 11h1v1h-1zM21 11h1v1h-1zM22 11h1v1h-1zM23 11h1v1h-1zM25 11h1v1h-1zM28 11h1v1h-1zM29 11h1v1h-1zM30 11h1v1h-1zM32 11h1v1h-1zM0 12h1v1h-1zM1 12h1v1h-1zM3 12h1v1h-1zM6 12h1v1h-1zM8 12h1v1h-1zM10 12h1v1h-1zM14 12h1v1h-1zM16 12h1v1h-1zM17 12h1v1h-1zM22 12h1v1h-1zM23 12h1v1h-1zM24 12h1v1h-1zM25 12h1v1h-1zM27 12h1v1h-1zM28 12h1v1h-1zM29 12h1v1h-1zM31 12h1v1h-1zM32 12h1v1h-1zM10 13h1v1h-1zM11 13h1v1h-1zM15 13h1v1h-1zM17 13h1v1h-1zM18 13h1v1h-1zM19 13h1v1h-1zM20 13h1v1h-1zM22 13h1v1h-1zM23 13h1v1h-1zM24 13h1v1h-1zM26 13h1v1h-1zM31 13h1v1h-1zM32 13h1v1h-1zM0 14h1v1h-1zM1 14h1v1h-1zM2 14h1v1h-1zM3 14h1v1h-1zM5 14h1v1h-1zM6 14h1v1h-1zM7 14h1v1h-1zM8 14h1v1h-1zM10 14h1v1h-1zM11 14h1v1h-1zM13 14h1v1h-1zM14 14h1v1h-1zM15 14h1v1h-1zM16 14h1v1h-1zM20 14h1v1h-1zM22 14h1v1h-1zM25 14h1v1h-1zM26 14h1v1h-1zM28 14h1v1h-1zM29 14h1v1h-1zM30 14h1v1h-1zM31 14h1v1h-1zM4 15h1v1h-1zM5 15h1v1h-1zM7 15h1v1h-1zM8 15h1v1h-1zM11 15h1v1h-1zM12 15h1v1h-1zM13 15h1v1h-1zM14 15h1v1h-1zM15 15h1v1h-1zM19 15h1v1h-1zM21 15h1v1h-1zM22 15h1v1h-1zM24 15h1v1h-1zM25 15h1v1h-1zM26 15h1v1h-1zM28 15h1v1h-1zM29 15h1v1h-1zM30 15h1v1h-1zM0 16h1v1h-1zM5 16h1v1h-1zM6 16h1v1h-1zM9 16h1v1h-1zM13 16h1v1h-1zM15 16h1v1h-1zM17 16h1v1h-1zM22 16h1v1h-1zM23 16h1v1h-1zM24 16h1v1h-1zM25 16h1v1h-1zM27 16h1v1h-1zM28 16h1v1h-1zM32 16h1v1h-1zM3 17h1v1h-1zM7 17h1v1h-1zM11 17h1v1h-1zM13 17h1v1h-1zM14 17h1v1h-1zM16 17h1v1h-1zM19 17h1v1h-1zM20 17h1v1h-1zM21 17h1v1h-1zM23 17h1v1h-1zM26 17h1v1h-1zM27 17h1v1h-1zM29 17h1v1h-1zM30 17h1v1h-1zM32 17h1v1h-1zM2 18h1v1h-1zM6 18h1v1h-1zM8 18h1v1h-1zM9 18h1v1h-1zM10 18h1v1h-1zM11 18h1v1h-1zM13 18h1v1h-1zM15 18h1v1h-1zM16 18h1v1h-1zM18 18h1v1h-1zM21 18h1v1h-1zM25 18h1v1h-1zM26 18h1v1h-1zM27 18h1v1h-1zM28 18h1v1h-1zM30 18h1v1h-1zM1 19h1v1h-1zM2 19h1v1h-1zM5 19h1v1h-1zM8 19h1v1h-1zM11 19h1v1h-1zM13 19h1v1h-1zM14 19h1v1h-1zM16 19h1v1h-1zM19 19h1v1h-1zM21 19h1v1h-1zM24 19h1v1h-1zM26 19h1v1h-1zM27 19h1v1h-1zM28 19h1v1h-1zM29 19h1v1h-1zM30 19h1v1h-1zM32 19h1v1h-1zM3 20h1v1h-1zM4 20h1v1h-1zM5 20h1v1h-1zM6 20h1v1h-1zM7 20h1v1h-1zM12 20h1v1h-1zM15 20h1v1h-1zM18 20h1v1h-1zM19 20h1v1h-1zM22 20h1v1h-1zM25 20h1v1h-1zM27 20h1v1h-1zM28 20h1v1h-1zM29 20h1v1h-1zM0 21h1v1h-1zM1 21h1v1h-1zM4 21h1v1h-1zM5 21h1v1h-1zM7 21h1v1h-1zM13 21h1v1h-1zM14 21h1v1h-1zM15 21h1v1h-1zM16 21h1v1h-1zM17 21h1v1h-1zM18 21h1v1h-1zM19 21h1v1h-1zM20 21h1v1h-1zM21 21h1v1h-1zM23 21h1v1h-1zM26 21h1v1h-1zM29 21h1v1h-1zM32 21h1v1h-1zM0 22h1v1h-1zM2 22h1v1h-1zM6 22h1v1h-1zM7 22h1v1h-1zM8 22h1v1h-1zM9 22h1v1h-1zM10 22h1v1h-1zM11 22h1v1h-1zM13 22h1v1h-1zM14 22h1v1h-1zM18 22h1v1h-1zM20 22h1v1h-1zM25 22h1v1h-1zM27 22h1v1h-1zM28 22h1v1h-1zM29 22h1v1h-1zM31 22h1v1h-1zM0 23h1v1h-1zM3 23h1v1h-1zM4 23h1v1h-1zM7 23h1v1h-1zM9 23h1v1h-1zM10 23h1v1h-1zM11 23h1v1h-1zM12 23h1v1h-1zM13 23h1v1h-1zM14 23h1v1h-1zM16 23h1v1h-1zM19 23h1v1h-1zM21 23h1v1h-1zM22 23h1v1h-1zM25 23h1v1h-1zM26 23h1v1h-1zM27 23h1v1h-1zM30 23h1v1h-1zM31 23h1v1h-1zM32 23h1v1h-1zM0 24h1v1h-1zM2 24h1v1h-1zM4 24h1v1h-1zM5 24h1v1h-1zM6 24h1v1h-1zM8 24h1v1h-1zM9 24h1v1h-1zM12 24h1v1h-1zM14 24h1v1h-1zM17 24h1v1h-1zM20 24h1v1h-1zM22 24h1v1h-1zM23 24h1v1h-1zM24 24h1v1h-1zM25 24h1v1h-1zM26 24h1v1h-1zM27 24h1v1h-1zM28 24h1v1h-1zM31 24h1v1h-1zM8 25h1v1h-1zM9 25h1v1h-1zM10 25h1v1h-1zM12 25h1v1h-1zM14 25h1v1h-1zM16 25h1v1h-1zM17 25h1v1h-1zM18 25h1v1h-1zM19 25h1v1h-1zM20 25h1v1h-1zM21 25h1v1h-1zM24 25h1v1h-1zM28 25h1v1h-1zM30 25h1v1h-1zM32 25h1v1h-1zM0 26h1v1h-1zM1 26h1v1h-1zM2 26h1v1h-1zM3 26h1v1h-1zM4 26h1v1h-1zM5 26h1v1h-1zM6 26h1v1h-1zM9 26h1v1h-1zM11 26h1v1h-1zM12 26h1v1h-1zM15 26h1v1h-1zM17 26h1v1h-1zM20 26h1v1h-1zM21 26h1v1h-1zM23 26h1v1h-1zM24 26h1v1h-1zM26 26h1v1h-1zM28 26h1v1h-1zM30 26h1v1h-1zM31 26h1v1h-1zM0 27h1v1h-1zM6 27h1v1h-1zM8 27h1v1h-1zM9 27h1v1h-1zM12 27h1v1h-1zM13 27h1v1h-1zM16 27h1v1h-1zM17 27h1v1h-1zM18 27h1v1h-1zM20 27h1v1h-1zM21 27h1v1h-1zM22 27h1v1h-1zM23 27h1v1h-1zM24 27h1v1h-1zM28 27h1v1h-1zM29 27h1v1h-1zM30 27h1v1h-1zM31 27h1v1h-1zM0 28h1v1h-1zM2 28h1v1h-1zM3 28h1v1h-1zM4 28h1v1h-1zM6 28h1v1h-1zM8 28h1v1h-1zM10 28h1v1h-1zM16 28h1v1h-1zM24 28h1v1h-1zM25 28h1v1h-1zM26 28h1v1h-1zM27 28h1v1h-1zM28 28h1v1h-1zM29 28h1v1h-1zM31 28h1v1h-1zM0 29h1v1h-1zM2 29h1v1h-1zM3 29h1v1h-1zM4 29h1v1h-1zM6 29h1v1h-1zM8 29h1v1h-1zM10 29h1v1h-1zM12 29h1v1h-1zM13 29h1v1h-1zM14 29h1v1h-1zM15 29h1v1h-1zM17 29h1v1h-1zM18 29h1v1h-1zM19 29h1v1h-1zM25 29h1v1h-1zM28 29h1v1h-1zM29 29h1v1h-1zM31 29h1v1h-1zM32 29h1v1h-1zM0 30h1v1h-1zM2 30h1v1h-1zM3 30h1v1h-1zM4 30h1v1h-1zM6 30h1v1h-1zM8 30h1v1h-1zM9 30h1v1h-1zM10 30h1v1h-1zM11 30h1v1h-1zM12 30h1v1h-1zM13 30h1v1h-1zM15 30h1v1h-1zM16 30h1v1h-1zM17 30h1v1h-1zM18 30h1v1h-1zM20 30h1v1h-1zM21 30h1v1h-1zM24 30h1v1h-1zM25 30h1v1h-1zM26 30h1v1h-1zM27 30h1v1h-1zM29 30h1v1h-1zM0 31h1v1h-1zM6 31h1v1h-1zM11 31h1v1h-1zM15 31h1v1h-1zM19 31h1v1h-1zM20 31h1v1h-1zM21 31h1v1h-1zM22 31h1v1h-1zM28 31h1v1h-1zM29 31h1v1h-1zM30 31h1v1h-1zM0 32h1v1h-1zM1 32h1v1h-1zM2 32h1v1h-1zM3 32h1v1h-1zM4 32h1v1h-1zM5 32h1v1h-1zM6 32h1v1h-1zM8 32h1v1h-1zM11 32h1v1h-1zM13 32h1v1h-1zM14 32h1v1h-1zM15 32h1v1h-1zM17 32h1v1h-1zM18 32h1v1h-1zM19 32h1v1h-1zM22 32h1v1h-1zM24 32h1v1h-1zM25 32h1v1h-1zM27 32h1v1h-1zM31 32h1v1h-1z" fill="currentColor"/></svg></span>
+                  <span class="tent__pie">Mesa 7</span>
+                </a>
+                <span class="paso__etq">Carta QR</span>
+              </div>
+              <span class="num">07 · Restaurantes y cafeterías</span><p>Si es un restaurante o una cafetería, también creo una carta QR.</p>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ Proyectos: palabra gigante y ficha que sube ============ -->
+    <section class="indice" id="proyectos" aria-labelledby="t-proyectos">
+      <div class="indice__escena">
+        <h2 class="gigante" id="t-proyectos" aria-label="Proyectos"><span>Proyectos</span></h2>
+
+        <a class="ficha-p" href="cartel-led.html">
+          <div class="ficha-p__img"><img src="img/cartel-poster.webp" width="448" height="162" alt="" loading="lazy"></div>
+          <div class="ficha-p__txt">
+            <span class="num">01</span>
+            <h3>Cartel LED <span class="ambar-t">Teletrabajo</span></h3>
+            <p>ESP32 y 256 LEDs que avisan en la puerta cuando estás en una llamada.</p>
+            <span class="ficha-p__ir">Ver proyecto →</span>
+          </div>
+        </a>
+
+        <p class="indice__mas"><span class="num">02</span> Futbolín autónomo <span class="indice__con">con la asociación de robótica</span> <span class="indice__estado">En proceso</span></p>
+      </div>
+    </section>
+
+    <!-- ============ Tarifas: la imagen crece entre las palabras y aparece el precio ============ -->
+    <section class="tarifas" id="tarifas" aria-labelledby="t-tarifas">
+      <div class="tarifas__escena">
+        <p class="tarifas__palabra tarifas__palabra--izq" aria-hidden="true">Tarifas</p>
+        <div class="tarifas__marco"><img src="img/boina-y-copa.webp" width="1600" height="1000" alt="" loading="lazy"><span class="tarifas__velo" aria-hidden="true"></span></div>
+        <p class="tarifas__palabra tarifas__palabra--der" aria-hidden="true">80 €</p>
+
+        <div class="tarifas__panel">
+          <h2 class="tarifas__titulo" id="t-tarifas">Tarifas</h2>
+          <p class="tarifas__pestana">Web completa + carta</p>
+          <div class="tarifas__tarjeta">
+            <div class="tarifas__oferta">
+              <p class="tarifas__etq">Precio</p>
+              <p class="tarifas__precio">80&nbsp;€</p>
+              <ul class="tarifas__datos">
+                <li><svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><rect x="1.5" y="2.5" width="13" height="9" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M5.5 14h5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>Demo gratis</li>
+                <li><svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path d="M2 2h4v4H2zM10 2h4v4h-4zM2 10h4v4H2zM10 10h1.5M14 10v1.5M10 13v1M13 14h1" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>Carta QR</li>
+              </ul>
+              <a class="boton boton--claro" href="https://wa.me/34608706199" target="_blank" rel="noopener">Solicitar demo GRATIS <span aria-hidden="true">→</span></a>
+            </div>
+            <div class="tarifas__incluye">
+              <p class="tarifas__etq">Incluye</p>
+              <ul class="tarifas__lista">
+                <li><span class="tick" aria-hidden="true"><svg viewBox="0 0 16 16" width="10" height="10"><path d="M4 8.2 6.8 11 12 5.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Análisis de tu negocio</li>
+                <li><span class="tick" aria-hidden="true"><svg viewBox="0 0 16 16" width="10" height="10"><path d="M4 8.2 6.8 11 12 5.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Demo gratuita</li>
+                <li><span class="tick" aria-hidden="true"><svg viewBox="0 0 16 16" width="10" height="10"><path d="M4 8.2 6.8 11 12 5.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Web al detalle y a tu gusto</li>
+                <li><span class="tick" aria-hidden="true"><svg viewBox="0 0 16 16" width="10" height="10"><path d="M4 8.2 6.8 11 12 5.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Correcciones y rediseño</li>
+                <li><span class="tick" aria-hidden="true"><svg viewBox="0 0 16 16" width="10" height="10"><path d="M4 8.2 6.8 11 12 5.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Te enseño a gestionar el servidor y el dominio</li>
+                <li><span class="tick" aria-hidden="true"><svg viewBox="0 0 16 16" width="10" height="10"><path d="M4 8.2 6.8 11 12 5.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Carta QR si es un restaurante o una cafetería</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ Contacto: hoja que sube con esquinas redondeadas ============ -->
+    <section class="contacto" id="contacto" aria-labelledby="t-contacto">
+      <h2 class="contacto__gigante" id="t-contacto">Contacto</h2>
+      <div class="tarjeta-contacto">
+        <p class="tarjeta-contacto__lead">Escríbeme para una web, un proyecto o para hablar de robótica.</p>
+        <ul class="canales">
+          <li><a href="https://wa.me/34608706199" target="_blank" rel="noopener"><span>WhatsApp</span><span class="dato">608 70 61 99</span><span class="ir" aria-hidden="true">↗</span></a></li>
+          <li><a href="https://www.linkedin.com/in/rodrigo-granizo-cieza-69457a424/" target="_blank" rel="noopener"><span>LinkedIn</span><span class="dato">Rodrigo Granizo Cieza</span><span class="ir" aria-hidden="true">↗</span></a></li>
+          <li><a href="https://www.fiverr.com/s/61XwWmP" target="_blank" rel="noopener"><span>Fiverr</span><span class="dato">Encargos de webs</span><span class="ir" aria-hidden="true">↗</span></a></li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ Pie: se descubre debajo de la hoja ============ -->
+  <footer class="pie">
+    <div class="pie__fila">
+      <ul class="pastillas pastillas--oscuras">
+        <li><a href="https://wa.me/34608706199" target="_blank" rel="noopener">WhatsApp</a></li>
+        <li><a href="https://github.com/granizocieza-cmyk" target="_blank" rel="noopener">GitHub</a></li>
+        <li><a href="https://www.instagram.com/rodri_fnl/" target="_blank" rel="noopener">Instagram</a></li>
+      </ul>
+    </div>
+    <p class="pie__marca" aria-hidden="true">rodrigo<span>.</span></p>
+    <div class="pie__legal">
+      <span>© 2026 Rodrigo Granizo Cieza · Ingeniería Robótica Software</span>
+      <a href="#inicio">Volver arriba ↑</a>
+    </div>
+  </footer>
+
+  <!-- Visor de webs: lo rellena main.js con los artículos de .webs-lista -->
+  <dialog class="visor" id="visor" aria-label="Mejores webs">
+    <button class="visor__cerrar" type="button" aria-label="Cerrar el visor">
+      <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </button>
+    <div class="visor__miniaturas" aria-label="Elegir web"></div>
+    <div class="visor__escenario"></div>
+  </dialog>
+
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.4/dist/lenis.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js"></script>
+  <script src="main.js?v=27"></script>
+</body>
+</html>

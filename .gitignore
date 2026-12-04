@@ -1,0 +1,11 @@
+# Solo se publica la web: páginas, scripts, estilos e imágenes que usa
+.claude/
+*.md
+capturar-web.js
+grabar-web.js
+unir-capturas.py
+img/originales/
+img/arvelo.webp
+img/paso-carta.webp
+img/web-arvelo.mp4
+img/web-boina-y-copa.mp4
