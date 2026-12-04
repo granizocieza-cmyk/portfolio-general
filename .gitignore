@@ -1,6 +1,7 @@
 # Solo se publica la web: páginas, scripts, estilos e imágenes que usa
 .claude/
 *.md
+!README.md
 capturar-web.js
 grabar-web.js
 unir-capturas.py
