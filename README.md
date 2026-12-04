@@ -1,6 +1,6 @@
 # Rodrigo Granizo Cieza · Portfolio
 
-Webs, automatización con IA y robótica. Estudio Ingeniería Robótica Software en la URJC.
+Webs, automatizaciones y robótica. Estudio Ingeniería Robótica Software en la URJC.
 
 ### 👉 [Ver el portfolio](https://granizocieza-cmyk.github.io/portfolio-general/)
 

@@ -116,6 +116,9 @@
   const M = 6;   // margen en celdas para que el difuminado no aclare los bordes
 
   let W = 0, H = 0, dpr = 1, movil = false, img = null;
+  // En móvil la luz se pinta a 1/4 de resolución y sin blur(): el navegador la estira suavizando,
+  // que es casi gratis. El blur() del canvas a pantalla completa dejaba el hero a ~11 fps.
+  let RES = 1;
   let NOCHE, LUZ, HALO;
 
   const easeOut = (t) => 1 - Math.pow(1 - t, 3);
@@ -127,11 +130,12 @@
   };
 
   function medir() {
-    dpr = Math.min(devicePixelRatio || 1, 2);
     W = canvas.clientWidth; H = canvas.clientHeight;
-    canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    movil = W < 720;
+    movil = W < 720 || matchMedia('(pointer: coarse)').matches;
+    dpr = Math.min(devicePixelRatio || 1, 2);
+    RES = movil ? .25 : dpr;
+    canvas.width = Math.round(W * RES); canvas.height = Math.round(H * RES);
+    ctx.setTransform(RES, 0, 0, RES, 0, 0);
     buf.width = Math.ceil(W / ESC) + 2 * M; buf.height = Math.ceil(H / ESC) + 2 * M;
     img = bctx.createImageData(buf.width, buf.height);
     NOCHE = hex('--noche'); LUZ = hex('--luz'); HALO = hex('--halo');
@@ -201,7 +205,7 @@
     ctx.globalAlpha = arranque;
     ctx.imageSmoothingEnabled = true;
     ctx.imageSmoothingQuality = 'high';
-    ctx.filter = `blur(${movil ? 14 : 22}px)`;
+    if (!movil) ctx.filter = 'blur(22px)';
     ctx.drawImage(buf, -M * ESC, -M * ESC, bw * ESC, bh * ESC);
     ctx.restore();
   }
@@ -222,14 +226,21 @@
     palabras.forEach((el, i) => { el.style.opacity = .16 + .84 * clamp(encendidas - i); });
   }
 
+  // Solo se trabaja mientras el hero se ve; en móvil, la luz se repinta a 30 fps como mucho
+  let heroVisible = true, ultimoP = -1, ultimaLuz = 0;
   function bucle(ahora) {
-    const r = hero.getBoundingClientRect();
-    if (r.bottom > 0) {
-      const p = progreso();
-      if (p < F.crece[1]) pintar(ahora, p); // luego la foto lo tapa todo
-      coreografia(p);
-    }
+    if (!heroVisible) return;
+    const p = progreso();
+    if (p < F.crece[1] && (!movil || ahora - ultimaLuz > 32)) { pintar(ahora, p); ultimaLuz = ahora; } // luego la foto lo tapa todo
+    if (p !== ultimoP) { coreografia(p); ultimoP = p; }
     requestAnimationFrame(bucle);
+  }
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(([e]) => {
+      const antes = heroVisible;
+      heroVisible = e.isIntersecting;
+      if (heroVisible && !antes && anima) requestAnimationFrame(bucle);
+    }).observe(hero);
   }
 
   /* ---------- Vídeo del cartel: solo se reproduce cuando se ve ---------- */
