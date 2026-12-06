@@ -676,7 +676,7 @@ figcaption { font: 400 .75rem/1.5 var(--f-mono); }
 }
 
 /* Mejores webs: fijada debajo de las puertas, que se abren encima */
-.anima .mejores { margin-top: -270vh; margin-top: -270svh; height: 330vh; height: 330svh; padding: 0 var(--margen); }
+.anima .mejores { margin-top: -270vh; margin-top: -270svh; height: 420vh; height: 420svh; padding: 0 var(--margen); }
 .anima .mejores__escena {
   position: sticky; top: 0; height: 100vh; height: 100svh;
   grid-template-rows: 1fr auto auto 1fr; align-content: center; gap: clamp(28px, 4.5vh, 52px);

@@ -409,6 +409,29 @@
       .fromTo('.mejores .aviso', { y: 20, opacity: 0 }, { y: 0, opacity: 1, duration: .06, ease: 'power2.out' }, F.puertas[1] - .04)
       .to({}, { duration: .01 }, .99);
 
+    /* 1b · Mejores webs: al seguir bajando, la pila se abre en abanico como una mano de cartas */
+    const cartas = $$('.pila__carta');
+    // hueco de cada carta de izquierda a derecha (orden del HTML: SkyLux, Arvelo, Ambrola, Boina y Copa)
+    const hueco = [0, 3, 1, 2];
+    const capa = [1, 2, 3, 4];
+    const abanico = gsap.timeline({
+      defaults: { ease: 'none' },
+      scrollTrigger: { trigger: '.mejores', start: 'bottom 230%', end: 'bottom 140%', scrub: .6, invalidateOnRefresh: true },
+    });
+    cartas.forEach((c, i) => {
+      c.style.zIndex = capa[i];
+      const k = hueco[i] - 1.5;
+      const movil = () => innerWidth < 700;
+      abanico.to(c, {
+        rotation: () => k * (movil() ? 9 : 12),
+        x: () => k * c.offsetWidth * (movil() ? .2 : .32),
+        y: () => Math.abs(k) * c.offsetHeight * .08,
+        scale: () => (movil() ? .7 : .94),
+        transformOrigin: '50% 120%', duration: 1, ease: 'power2.inOut',
+      }, i * .04);
+    });
+    abanico.to('.pila__pista', { opacity: 0, duration: .3 }, 0);
+
     /* 2 · Proceso: la línea avanza, la fila se desplaza y los pasos aparecen */
     const pasos = $$('.paso');
     const fila = $('.pasos');
