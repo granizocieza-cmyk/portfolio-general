@@ -6,7 +6,7 @@ Webs, automatizaciones y robótica. Estudio Ingeniería Robótica Software en la
 
 ## Qué hay dentro
 
-- **Mejores webs:** demos de Boina y Copa y Electricidad Arvelo.
+- **Mejores webs:** demos de Boina y Copa, Ambrola y Electricidad Arvelo, y SkyLux.
 - **Proceso:** cómo trabajo, desde el análisis hasta la entrega y la carta QR.
 - **Proyectos:** [Cartel LED Teletrabajo](https://granizocieza-cmyk.github.io/portfolio-general/cartel-led.html) (ESP32 + 256 LEDs) y el futbolín autónomo con la asociación de robótica (en proceso).
 - **Tarifas:** web completa + carta, 80 €.
