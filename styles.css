@@ -271,7 +271,7 @@ figcaption { font: 400 .75rem/1.5 var(--f-mono); }
 .pila {
   position: relative; display: block; width: min(440px, 72vw); aspect-ratio: 16 / 10;
   padding: 0; border: 0; background: none; cursor: pointer; color: inherit;
-  margin-bottom: 40px;
+  margin-top: 44px; margin-bottom: 84px;
 }
 .pila[hidden] { display: none; }
 .pila__carta {
@@ -280,18 +280,20 @@ figcaption { font: 400 .75rem/1.5 var(--f-mono); }
   transition: transform 420ms var(--ease-out);
 }
 .pila__carta img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; }
-.pila__carta:nth-child(1) { transform: rotate(-7deg) translate(-5%, 4%); }
+.pila__carta:nth-child(1) { transform: rotate(-8deg) translate(-11%, 12%); }
 .pila__carta:nth-child(2) { transform: rotate(6deg) translate(5%, 2%); }
 .pila__carta:nth-child(2) img { object-position: 50% 30%; }
+.pila__carta:nth-child(3) { transform: rotate(-3deg) translate(-8%, -15%); }
 .pila__carta--frente { transform: rotate(-1.5deg); }
 .pila__pista {
-  position: absolute; left: 0; right: 0; top: calc(100% + 22px); text-align: center;
+  position: absolute; left: 0; right: 0; top: calc(100% + 64px); text-align: center;
   font: 400 .75rem/1 var(--f-mono); color: var(--tinta-2);
 }
 .pila:active .pila__carta--frente { transform: rotate(-1.5deg) scale(.97); }
 @media (hover: hover) and (pointer: fine) {
-  .pila:hover .pila__carta:nth-child(1) { transform: rotate(-11deg) translate(-12%, 5%); }
+  .pila:hover .pila__carta:nth-child(1) { transform: rotate(-11deg) translate(-17%, 14%); }
   .pila:hover .pila__carta:nth-child(2) { transform: rotate(10deg) translate(12%, 2%); }
+  .pila:hover .pila__carta:nth-child(3) { transform: rotate(-4deg) translate(-13%, -21%); }
   .pila:hover .pila__carta--frente { transform: rotate(0deg) translateY(-3%); }
 }
 
