@@ -140,6 +140,8 @@ figcaption { font: 400 .75rem/1.5 var(--f-mono); }
 }
 .pastillas a:active { transform: scale(.97); }
 @media (hover: hover) and (pointer: fine) { .pastillas a:hover { background: rgba(243,238,230,.14); } }
+.pastillas a.pastilla--cv { background: var(--luz); border-color: var(--luz); color: #17120D; }
+@media (hover: hover) and (pointer: fine) { .pastillas a.pastilla--cv:hover { background: #FF8D3A; } }
 
 .enlace-flecha {
   display: inline-flex; align-items: center; gap: 10px; height: 38px; padding: 0 16px; border-radius: 999px;
@@ -617,6 +619,7 @@ figcaption { font: 400 .75rem/1.5 var(--f-mono); }
   .canales a:hover .ir { background: var(--luz); border-color: var(--luz); color: #fff; transform: rotate(45deg); }
 }
 .canales a:active .ir { transform: scale(.94); }
+@media (hover: hover) and (pointer: fine) { .canales a.canal--cv:hover .ir { transform: translateY(2px); } }
 
 /* ---------- Pie que se descubre ---------- */
 .pie {
