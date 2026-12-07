@@ -289,12 +289,14 @@ figcaption { font: 400 .75rem/1.5 var(--f-mono); }
   position: absolute; left: 0; right: 0; top: calc(100% + 64px); text-align: center;
   font: 400 .75rem/1 var(--f-mono); color: var(--tinta-2);
 }
-.pila:active .pila__carta--frente { transform: rotate(-1.5deg) scale(.97); }
+html:not(.anima) .pila:active .pila__carta--frente { transform: rotate(-1.5deg) scale(.97); }
+/* Con animaciones, GSAP mueve las cartas: sin transición CSS que lo frene ni hover que lo pise */
+.anima .pila__carta { transition: none; will-change: transform; }
 @media (hover: hover) and (pointer: fine) {
-  .pila:hover .pila__carta:nth-child(1) { transform: rotate(-11deg) translate(-17%, 14%); }
-  .pila:hover .pila__carta:nth-child(2) { transform: rotate(10deg) translate(12%, 2%); }
-  .pila:hover .pila__carta:nth-child(3) { transform: rotate(-4deg) translate(-13%, -21%); }
-  .pila:hover .pila__carta--frente { transform: rotate(0deg) translateY(-3%); }
+  html:not(.anima) .pila:hover .pila__carta:nth-child(1) { transform: rotate(-11deg) translate(-17%, 14%); }
+  html:not(.anima) .pila:hover .pila__carta:nth-child(2) { transform: rotate(10deg) translate(12%, 2%); }
+  html:not(.anima) .pila:hover .pila__carta:nth-child(3) { transform: rotate(-4deg) translate(-13%, -21%); }
+  html:not(.anima) .pila:hover .pila__carta--frente { transform: rotate(0deg) translateY(-3%); }
 }
 
 /* Lista estática de webs (sin JS); con JS se muda al visor */

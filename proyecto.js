@@ -1,4 +1,4 @@
-// Página de proyecto: scroll suave y entradas al aparecer
+// Página de proyecto: anclas y entradas al aparecer
 (() => {
   const doc = document.documentElement;
   const reducido = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -6,23 +6,12 @@
   doc.classList.add('js');
   const $$ = (s) => [...document.querySelectorAll(s)];
 
-  let lenis = null;
-  if (!reducido && window.Lenis) {
-    lenis = new Lenis({ lerp: 0.1, smoothWheel: true });
-    if (hayGsap) {
-      lenis.on('scroll', ScrollTrigger.update);
-      gsap.ticker.add((t) => lenis.raf(t * 1000));
-      gsap.ticker.lagSmoothing(0);
-    } else {
-      const raf = (t) => { lenis.raf(t); requestAnimationFrame(raf); };
-      requestAnimationFrame(raf);
-    }
-  }
+  // Scroll nativo (la rueda responde al instante); las anclas bajan suave
   $$('a[href^="#"]').forEach((a) => a.addEventListener('click', (e) => {
     const destino = document.querySelector(a.getAttribute('href'));
-    if (!destino || !lenis) return;
+    if (!destino) return;
     e.preventDefault();
-    lenis.scrollTo(destino, { duration: 1.2 });
+    destino.scrollIntoView({ behavior: reducido ? 'auto' : 'smooth' });
   }));
 
   // El vídeo del cartel solo se reproduce cuando se ve
@@ -43,7 +32,7 @@
   gsap.from('.cartel__cab .etq', { opacity: 0, y: 12, duration: .6, ease: 'power2.out', delay: .3 });
   gsap.fromTo('.matriz__marco', { clipPath: 'inset(14% 10% 14% 10% round 14px)', scale: .96 }, {
     clipPath: 'inset(0% 0% 0% 0% round 14px)', scale: 1, ease: 'none',
-    scrollTrigger: { trigger: '.matriz', start: 'top 92%', end: 'top 42%', scrub: true },
+    scrollTrigger: { trigger: '.matriz', start: 'top 92%', end: 'top 42%', scrub: .5 },
   });
   gsap.from('.cartel__texto > *', {
     opacity: 0, y: 24, duration: .8, ease: 'power3.out', stagger: .07,
@@ -53,7 +42,7 @@
   // Cómo funciona: la línea avanza y cada paso entra a su paso
   gsap.fromTo('.como__avance', { scaleX: 0 }, {
     scaleX: 1, ease: 'none',
-    scrollTrigger: { trigger: '.como__pasos', start: 'top 85%', end: 'bottom 60%', scrub: true },
+    scrollTrigger: { trigger: '.como__pasos', start: 'top 85%', end: 'bottom 60%', scrub: .5 },
   });
   gsap.from('.como__pasos li', {
     opacity: 0, y: 36, duration: .8, ease: 'power3.out', stagger: .1,
@@ -77,7 +66,7 @@
   });
   gsap.fromTo('.maqueta a', { clipPath: 'inset(10% 6% 10% 6% round 14px)' }, {
     clipPath: 'inset(0% 0% 0% 0% round 14px)', ease: 'none',
-    scrollTrigger: { trigger: '.maqueta', start: 'top 95%', end: 'top 50%', scrub: true },
+    scrollTrigger: { trigger: '.maqueta', start: 'top 95%', end: 'top 50%', scrub: .5 },
   });
   gsap.from('.codigo, .enlaces', {
     opacity: 0, y: 30, duration: .8, ease: 'power3.out', stagger: .1,

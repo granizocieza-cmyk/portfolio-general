@@ -31,16 +31,7 @@
     if (menu.dataset.abierto === 'true' && Math.abs(scrollY - yApertura) > 8) abrir(false);
   }, { passive: true });
 
-  /* ---------- Scroll suave: Lenis movido por el reloj de GSAP ---------- */
-  let lenis = null;
-  if (!reducido && window.Lenis) {
-    lenis = new Lenis({ lerp: 0.1, smoothWheel: true });
-    if (hayGsap) {
-      lenis.on('scroll', ScrollTrigger.update);
-      gsap.ticker.add((t) => lenis.raf(t * 1000));
-      gsap.ticker.lagSmoothing(0);
-    }
-  }
+  /* ---------- Scroll nativo: la rueda responde al instante; lo que se suaviza son las animaciones (scrub) ---------- */
   const anima = hayGsap && !reducido;
   if (anima) doc.classList.add('anima');
 
@@ -78,8 +69,7 @@
       e.preventDefault();
       let y = destinos[id] ? destinos[id]() : null;
       if (y == null) y = destino.getBoundingClientRect().top + scrollY;
-      if (lenis) lenis.scrollTo(y, { duration: 1.4 });
-      else scrollTo({ top: y, behavior: reducido ? 'auto' : 'smooth' });
+      scrollTo({ top: y, behavior: reducido ? 'auto' : 'smooth' });
     })
   );
 
@@ -116,8 +106,9 @@
   const M = 6;   // margen en celdas para que el difuminado no aclare los bordes
 
   let W = 0, H = 0, dpr = 1, movil = false, img = null;
-  // En móvil la luz se pinta a 1/4 de resolución y sin blur(): el navegador la estira suavizando,
-  // que es casi gratis. El blur() del canvas a pantalla completa dejaba el hero a ~11 fps.
+  // La luz se pinta a 1/4 de resolución y el navegador la estira suavizando (casi gratis).
+  // En móvil, sin blur(); en escritorio, con un blur proporcional sobre ese lienzo pequeño.
+  // El blur() a pantalla completa y a resolución real atascaba el scroll al principio.
   let RES = 1;
   let NOCHE, LUZ, HALO;
 
@@ -133,7 +124,7 @@
     W = canvas.clientWidth; H = canvas.clientHeight;
     movil = W < 720 || matchMedia('(pointer: coarse)').matches;
     dpr = Math.min(devicePixelRatio || 1, 2);
-    RES = movil ? .25 : dpr;
+    RES = .25;
     canvas.width = Math.round(W * RES); canvas.height = Math.round(H * RES);
     ctx.setTransform(RES, 0, 0, RES, 0, 0);
     buf.width = Math.ceil(W / ESC) + 2 * M; buf.height = Math.ceil(H / ESC) + 2 * M;
@@ -205,7 +196,7 @@
     ctx.globalAlpha = arranque;
     ctx.imageSmoothingEnabled = true;
     ctx.imageSmoothingQuality = 'high';
-    if (!movil) ctx.filter = 'blur(22px)';
+    if (!movil) ctx.filter = `blur(${22 * RES}px)`;
     ctx.drawImage(buf, -M * ESC, -M * ESC, bw * ESC, bh * ESC);
     ctx.restore();
   }
@@ -227,10 +218,14 @@
   }
 
   // Solo se trabaja mientras el hero se ve; en móvil, la luz se repinta a 30 fps como mucho
-  let heroVisible = true, ultimoP = -1, ultimaLuz = 0;
+  let heroVisible = true, ultimoP = -1, ultimaLuz = 0, pSuave = -1;
   function bucle(ahora) {
     if (!heroVisible) return;
-    const p = progreso();
+    // con scroll nativo la rueda avanza a saltos: se sigue con inercia para que no se note
+    const real = progreso();
+    pSuave = pSuave < 0 ? real : pSuave + (real - pSuave) * .14;
+    if (Math.abs(real - pSuave) < .0004) pSuave = real;
+    const p = pSuave;
     if (p < F.crece[1] && (!movil || ahora - ultimaLuz > 32)) { pintar(ahora, p); ultimaLuz = ahora; } // luego la foto lo tapa todo
     if (p !== ultimoP) { coreografia(p); ultimoP = p; }
     requestAnimationFrame(bucle);
@@ -273,7 +268,6 @@
     const webs = $$('.web', lista);
     let actual = 0;
 
-    visor.setAttribute('data-lenis-prevent', '');
     webs.forEach((w, i) => {
       escenario.append(w);
       // El póster de fondo evita el destello mientras carga la captura larga
@@ -312,7 +306,7 @@
 
     function abrirVisor() {
       visor.showModal();
-      lenis?.stop();
+      doc.style.overflow = 'hidden'; // la página de detrás no se mueve con el visor abierto
       activar(actual);
       if (!hayGsap || reducido) return;
       // La tarjeta de la pila vuela hasta su sitio en el visor
@@ -333,7 +327,7 @@
         visor.close();
         visor.style.opacity = '';
         frente.style.visibility = '';
-        lenis?.start();
+        doc.style.overflow = '';
       };
       if (!hayGsap || reducido) return fin();
       gsap.to(visor, { opacity: 0, duration: .2, ease: 'power1.in', onComplete: fin });
@@ -377,7 +371,7 @@
     const tl = gsap.timeline({
       defaults: { ease: 'none' },
       scrollTrigger: {
-        trigger: hero, start: 'top top', end: 'bottom bottom', scrub: true, invalidateOnRefresh: true,
+        trigger: hero, start: 'top top', end: 'bottom bottom', scrub: .5, invalidateOnRefresh: true,
         onUpdate: (st) => { escenario.style.pointerEvents = st.progress > F.puertas[1] - .02 ? 'none' : ''; },
       },
     });
@@ -409,14 +403,19 @@
       .fromTo('.mejores .aviso', { y: 20, opacity: 0 }, { y: 0, opacity: 1, duration: .06, ease: 'power2.out' }, F.puertas[1] - .04)
       .to({}, { duration: .01 }, .99);
 
-    /* 1b · Mejores webs: al seguir bajando, la pila se abre en abanico como una mano de cartas */
+    /* 1b · Mejores webs: al seguir bajando, la pila se abre en abanico como una mano de cartas.
+       No va pegada a la rueda: al pasar el punto se reproduce sola (siempre fluida) y al subir se cierra. */
     const cartas = $$('.pila__carta');
     // hueco de cada carta de izquierda a derecha (orden del HTML: SkyLux, Arvelo, Ambrola, Boina y Copa)
     const hueco = [0, 3, 1, 2];
     const capa = [1, 2, 3, 4];
     const abanico = gsap.timeline({
-      defaults: { ease: 'none' },
-      scrollTrigger: { trigger: '.mejores', start: 'bottom 230%', end: 'bottom 140%', scrub: .6, invalidateOnRefresh: true },
+      paused: true,
+      scrollTrigger: {
+        trigger: '.mejores', start: 'bottom 190%', invalidateOnRefresh: true,
+        onEnter: () => abanico.timeScale(1).play(),
+        onLeaveBack: () => abanico.timeScale(1.4).reverse(),
+      },
     });
     cartas.forEach((c, i) => {
       c.style.zIndex = capa[i];
@@ -427,10 +426,15 @@
         x: () => k * c.offsetWidth * (movil() ? .2 : .32),
         y: () => Math.abs(k) * c.offsetHeight * .08,
         scale: () => (movil() ? .7 : .94),
-        transformOrigin: '50% 120%', duration: 1, ease: 'power2.inOut',
-      }, i * .04);
+        // arranque con velocidad (sin el inicio lento que se veía a saltos) y en 3D para moverse por subpíxeles
+        transformOrigin: '50% 120%', duration: 1, ease: 'expo.out', force3D: true,
+      }, i * .03);
     });
     abanico.to('.pila__pista', { opacity: 0, duration: .3 }, 0);
+    // Calcula y pinta los dos extremos ya al cargar: el primer fotograma del abanico no tiene que medir nada
+    const precalcular = () => abanico.progress(1, true).progress(0, true);
+    precalcular();
+    ScrollTrigger.addEventListener('refresh', () => { if (!abanico.isActive() && abanico.progress() === 0) precalcular(); });
 
     /* 2 · Proceso: la línea avanza, la fila se desplaza y los pasos aparecen */
     const pasos = $$('.paso');
@@ -468,14 +472,14 @@
     });
     tlProc.to({}, { duration: .01 }, totalProc);
 
-    /* 3 · Proyectos: palabra gigante y ficha que la cruza (scrub directo: Lenis ya suaviza) */
+    /* 3 · Proyectos: palabra gigante y ficha que la cruza (scrub suavizado) */
     const fichas = $$('.ficha-p');
     gsap.set(fichas, { xPercent: -50, yPercent: -50 });
     const fuera = () => vh() * .62 + 200;
     const total = 2 + fichas.length * 2.6 + .6;
     const tlIndice = gsap.timeline({
       defaults: { ease: 'none' },
-      scrollTrigger: { trigger: '.indice', start: 'top top', end: 'bottom bottom', scrub: true, invalidateOnRefresh: true },
+      scrollTrigger: { trigger: '.indice', start: 'top top', end: 'bottom bottom', scrub: .5, invalidateOnRefresh: true },
     });
     tlIndice.fromTo('.gigante span', { scale: 1.06 }, { scale: .92, duration: total }, 0);
     fichas.forEach((f, i) => {
@@ -490,7 +494,7 @@
     /* 4 · Tarifas: las palabras se apartan, la imagen llena la pantalla y aparece el precio */
     gsap.fromTo('.tarifas__palabra, .tarifas__marco', { yPercent: 40 }, {
       yPercent: 0, stagger: .08, ease: 'none',
-      scrollTrigger: { trigger: '.tarifas', start: 'top 85%', end: 'top 15%', scrub: true },
+      scrollTrigger: { trigger: '.tarifas', start: 'top 85%', end: 'top 15%', scrub: .5 },
     });
     const marcoT = $('.tarifas__marco');
     const centroT = () => ({
@@ -500,7 +504,7 @@
     });
     gsap.timeline({
       defaults: { ease: 'none' },
-      scrollTrigger: { trigger: '.tarifas', start: 'top top', end: 'bottom bottom', scrub: true, invalidateOnRefresh: true },
+      scrollTrigger: { trigger: '.tarifas', start: 'top top', end: 'bottom bottom', scrub: .5, invalidateOnRefresh: true },
     })
       .fromTo('.tarifas__palabra--izq', { x: 0 }, { x: () => -vw() * .45, ease: 'power2.in', duration: .4 }, .08)
       .fromTo('.tarifas__palabra--der', { x: 0 }, { x: () => vw() * .45, ease: 'power2.in', duration: .4 }, .08)
@@ -525,11 +529,11 @@
     const arco = () => Math.min(90, vw() * .07);
     gsap.fromTo('.contacto', { borderTopLeftRadius: () => `50% ${arco()}px`, borderTopRightRadius: () => `50% ${arco()}px` }, {
       borderTopLeftRadius: () => `50% ${arco() * .25}px`, borderTopRightRadius: () => `50% ${arco() * .25}px`, ease: 'none',
-      scrollTrigger: { trigger: '.contacto', start: 'top bottom', end: 'top 15%', scrub: true, invalidateOnRefresh: true },
+      scrollTrigger: { trigger: '.contacto', start: 'top bottom', end: 'top 15%', scrub: .5, invalidateOnRefresh: true },
     });
     gsap.from('.contacto__gigante', {
       yPercent: 30, opacity: 0, ease: 'none',
-      scrollTrigger: { trigger: '.contacto', start: 'top 80%', end: 'top 10%', scrub: true },
+      scrollTrigger: { trigger: '.contacto', start: 'top 80%', end: 'top 10%', scrub: .5 },
     });
     gsap.from('.tarjeta-contacto', {
       y: 60, opacity: 0, duration: .9, ease: 'power3.out',
@@ -542,7 +546,7 @@
       scrollTrigger: {
         start: () => ScrollTrigger.maxScroll(window) - pie.offsetHeight,
         end: () => ScrollTrigger.maxScroll(window) - 2,
-        scrub: true, invalidateOnRefresh: true,
+        scrub: .5, invalidateOnRefresh: true,
       },
     });
 
