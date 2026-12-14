@@ -15,7 +15,6 @@ Webs, automatizaciones y robótica. Estudio Ingeniería Robótica Software en la
 
 - [LinkedIn](https://www.linkedin.com/in/rodrigo-granizo-cieza-69457a424/)
 - [Fiverr](https://www.fiverr.com/s/61XwWmP)
-- [WhatsApp](https://wa.me/34608706199)
 
 ---
 
